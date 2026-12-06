@@ -1,0 +1,63 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface-elevated);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.aspect16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.aspectAuto {
+  height: 100%;
+}
+
+.fallback {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(234, 88, 12, 0.14), transparent 55%),
+    linear-gradient(145deg, #161a22 0%, #101319 100%);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.blueprintIcon {
+  width: 48px;
+  height: 48px;
+  color: var(--accent-primary);
+  opacity: 0.85;
+}
+
+.fallbackTitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.fallbackSubtitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}

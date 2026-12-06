@@ -1,0 +1,198 @@
+.hero {
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2rem 1rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-primary-hover);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  max-width: 18ch;
+}
+
+.subtitle {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 58ch;
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.6rem;
+  background-color: var(--accent-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-out);
+}
+
+.primaryCta:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+
+.secondaryLink:hover {
+  background-color: var(--surface-elevated);
+  border-color: var(--text-secondary);
+}
+
+.mediaCard {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.heroImage {
+  height: 100%;
+}
+
+.mediaScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 13, 17, 0.08) 0%, rgba(11, 13, 17, 0.45) 100%);
+  pointer-events: none;
+}
+
+.metricsStrip {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.metricCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.metricCell:last-child {
+  border-bottom: none;
+}
+
+.metricValue {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.metricLabel {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding: 2.75rem 1.5rem 3rem;
+  }
+
+  .metricsStrip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metricCell:nth-child(odd) {
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .metricCell:nth-child(n + 3) {
+    border-bottom: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    padding: 3.5rem 2rem 3.5rem;
+    gap: 2.5rem;
+  }
+
+  .splitGrid {
+    grid-template-columns: 1.05fr 1.15fr;
+    gap: 2.75rem;
+  }
+
+  .metricsStrip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .metricCell {
+    border-bottom: none;
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .metricCell:last-child {
+    border-right: none;
+  }
+}

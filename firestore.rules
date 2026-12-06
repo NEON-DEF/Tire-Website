@@ -1,0 +1,271 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Helpers
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'kulikoffbog@gmail.com';
+    }
+
+    function isNonEmptyString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'heroBannerUrl',
+          'heroTitle',
+          'heroSubtitle',
+          'aboutBannerUrl',
+          'phone',
+          'email',
+          'address',
+          'workingHours',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'heroBannerUrl',
+          'heroTitle',
+          'heroSubtitle',
+          'aboutBannerUrl',
+          'phone',
+          'email',
+          'address',
+          'workingHours',
+          'updatedAt'
+        ])
+        && isNonEmptyString(data.heroBannerUrl, 1, 500)
+        && isNonEmptyString(data.heroTitle, 2, 140)
+        && isNonEmptyString(data.heroSubtitle, 2, 400)
+        && isNonEmptyString(data.aboutBannerUrl, 1, 500)
+        && isNonEmptyString(data.phone, 5, 40)
+        && isNonEmptyString(data.email, 3, 100)
+        && isNonEmptyString(data.address, 3, 200)
+        && isNonEmptyString(data.workingHours, 3, 120)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll([
+          'title',
+          'category',
+          'description',
+          'priceFrom',
+          'duration',
+          'featured',
+          'sortOrder',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'category',
+          'description',
+          'priceFrom',
+          'duration',
+          'imageUrl',
+          'featured',
+          'sortOrder',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isNonEmptyString(data.title, 2, 120)
+        && isNonEmptyString(data.category, 2, 60)
+        && isNonEmptyString(data.description, 5, 800)
+        && data.priceFrom is number && data.priceFrom >= 0 && data.priceFrom <= 10000000
+        && isNonEmptyString(data.duration, 2, 60)
+        && isOptionalString(data, 'imageUrl', 500)
+        && data.featured is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'name',
+          'category',
+          'sku',
+          'description',
+          'price',
+          'inStock',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'category',
+          'sku',
+          'description',
+          'price',
+          'inStock',
+          'imageUrl',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isNonEmptyString(data.name, 2, 140)
+        && isNonEmptyString(data.category, 2, 60)
+        && isNonEmptyString(data.sku, 2, 50) && data.sku.matches('^[a-zA-Z0-9_\\-\\.]+$')
+        && isNonEmptyString(data.description, 5, 800)
+        && data.price is number && data.price >= 0 && data.price <= 10000000
+        && data.inStock is bool
+        && isOptionalString(data, 'imageUrl', 500)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll([
+          'customerName',
+          'phone',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'customerName',
+          'phone',
+          'carModel',
+          'serviceType',
+          'message',
+          'status',
+          'createdAt'
+        ])
+        && isNonEmptyString(data.customerName, 2, 100)
+        && isNonEmptyString(data.phone, 5, 40)
+        && isOptionalString(data, 'carModel', 100)
+        && isOptionalString(data, 'serviceType', 120)
+        && isOptionalString(data, 'message', 1000)
+        && data.status is string && data.status in ['new', 'processed']
+        && data.createdAt is timestamp;
+    }
+
+    // Connection health check doc
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    // Site settings singleton (`main`)
+    match /siteSettings/{settingId} {
+      allow get: if settingId == 'main';
+      allow list: if false;
+      allow create: if isAdmin()
+        && settingId == 'main'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && settingId == 'main'
+        && isValidSiteSettings(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'heroBannerUrl',
+          'heroTitle',
+          'heroSubtitle',
+          'aboutBannerUrl',
+          'phone',
+          'email',
+          'address',
+          'workingHours',
+          'updatedAt'
+        ])
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Services catalog
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(serviceId)
+        && isValidService(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(serviceId)
+        && isValidService(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'category',
+          'description',
+          'priceFrom',
+          'duration',
+          'imageUrl',
+          'featured',
+          'sortOrder',
+          'updatedAt'
+        ])
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    // Products / auto parts catalog
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'category',
+          'sku',
+          'description',
+          'price',
+          'inStock',
+          'imageUrl',
+          'updatedAt'
+        ])
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // Customer feedback & service booking requests (PII protected)
+    match /feedbacks/{feedbackId} {
+      allow get: if isAdmin() && isValidId(feedbackId);
+      allow list: if isAdmin();
+      allow create: if isValidId(feedbackId)
+        && isValidFeedback(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(feedbackId)
+        && isValidFeedback(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(feedbackId);
+    }
+  }
+}

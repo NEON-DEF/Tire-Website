@@ -1,0 +1,218 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+}
+
+.sidebar {
+  display: none;
+}
+
+.mainColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topBar {
+  min-height: 64px;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-alt);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.breadcrumb strong {
+  color: var(--text-primary);
+}
+
+.userArea {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.userEmail {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signOutButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.4rem 0.85rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.signOutButton:hover {
+  border-color: var(--accent-primary);
+}
+
+.mobileTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-alt);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mobileTabBtn {
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mobileTabActive {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.content {
+  flex: 1;
+  padding: 1.5rem 1rem 3rem;
+  max-width: 1120px;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    flex-direction: row;
+  }
+
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background-color: var(--bg-alt);
+    border-right: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    gap: 1.75rem;
+  }
+
+  .brandBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .brandRole {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+  }
+
+  .navButton {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+  }
+
+  .navButton:hover {
+    background-color: var(--surface-card);
+    color: var(--text-primary);
+  }
+
+  .navActive {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .navActive:hover {
+    background-color: var(--accent-primary-hover);
+  }
+
+  .sidebarFooter {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .publicSiteLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  .publicSiteLink:hover {
+    color: var(--text-primary);
+  }
+
+  .mobileTabs {
+    display: none;
+  }
+
+  .topBar {
+    padding: 0.75rem 2rem;
+  }
+
+  .content {
+    padding: 2rem 2rem 4rem;
+  }
+}

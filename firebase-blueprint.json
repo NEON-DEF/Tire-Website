@@ -1,0 +1,285 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site configuration, banners, and contact details managed by the administrator.",
+      "type": "object",
+      "properties": {
+        "heroBannerUrl": {
+          "type": "string",
+          "description": "URL of the main hero banner image.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "heroTitle": {
+          "type": "string",
+          "description": "Primary hero headline.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "description": "Hero subheadline text.",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "aboutBannerUrl": {
+          "type": "string",
+          "description": "URL of the About page workshop banner image.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "phone": {
+          "type": "string",
+          "description": "Primary contact phone number.",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "description": "Public contact email address.",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "address": {
+          "type": "string",
+          "description": "Physical workshop street address.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "workingHours": {
+          "type": "string",
+          "description": "Workshop opening hours.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "heroBannerUrl",
+        "heroTitle",
+        "heroSubtitle",
+        "aboutBannerUrl",
+        "phone",
+        "email",
+        "address",
+        "workingHours",
+        "updatedAt"
+      ]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "An auto service or tire fitting offering provided by the workshop.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Service title.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Service category (e.g. Шиномонтаж, Диагностика, ТО).",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the service.",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "priceFrom": {
+          "type": "number",
+          "description": "Starting price in rubles."
+        },
+        "duration": {
+          "type": "string",
+          "description": "Estimated service duration (e.g. 45 мин).",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional image URL for the service card.",
+          "maxLength": 500
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the service is highlighted on the home page."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "description",
+        "priceFrom",
+        "duration",
+        "featured",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductItem": {
+      "title": "ProductItem",
+      "description": "An automotive part, tire, or consumable item in the catalog.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Product name.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "description": "Product category (e.g. Шины, Масла, Тормозная система).",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "sku": {
+          "type": "string",
+          "description": "Part SKU or article number.",
+          "minLength": 2,
+          "maxLength": 50,
+          "pattern": "^[a-zA-Z0-9_\\-\\.]+$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Technical specifications and description.",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in rubles."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Availability flag."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional image URL for the product card.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "sku",
+        "description",
+        "price",
+        "inStock",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FeedbackRequest": {
+      "title": "FeedbackRequest",
+      "description": "Customer callback or service appointment request submitted from public forms.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "description": "Customer full or first name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer contact phone number.",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "carModel": {
+          "type": "string",
+          "description": "Vehicle make and model.",
+          "maxLength": 100
+        },
+        "serviceType": {
+          "type": "string",
+          "description": "Requested service or inquiry subject.",
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "description": "Additional details from customer.",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "processed"],
+          "description": "Processing status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Submission server timestamp."
+        }
+      },
+      "required": [
+        "customerName",
+        "phone",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/SiteSettings"
+      },
+      "description": "Singleton site settings and banner configuration (`main` document)."
+    },
+    "/services/{serviceId}": {
+      "schema": {
+        "$ref": "#/entities/ServiceItem"
+      },
+      "description": "Catalog of auto service station offerings."
+    },
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/ProductItem"
+      },
+      "description": "Catalog of tires, oils, and automotive spare parts."
+    },
+    "/feedbacks/{feedbackId}": {
+      "schema": {
+        "$ref": "#/entities/FeedbackRequest"
+      },
+      "description": "Customer callback and service booking requests containing PII (admin-only read/update/delete)."
+    }
+  }
+}
